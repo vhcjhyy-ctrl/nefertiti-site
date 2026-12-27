@@ -1,13 +1,7 @@
-// Cloudflare Pages function: the landing page is served from /public,
-// everything else is reverse-proxied to the Nefertiti app on Hugging Face.
+// Reverse proxy: serves the Nefertiti app (Hugging Face Space) on this domain.
 export async function onRequest(context) {
   const req = context.request;
   const url = new URL(req.url);
-
-  if (url.pathname === '/' || url.pathname === '/index.html') {
-    return context.env.ASSETS.fetch(req);
-  }
-
   const origin = 'https://instinct-fehtc2-nefertiti-voice-api.hf.space';
   const target = origin + url.pathname + url.search;
 
